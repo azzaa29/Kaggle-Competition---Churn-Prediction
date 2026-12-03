@@ -1,0 +1,11 @@
+# Data processing and Parquet support
+numpy
+pandas>=2
+pyarrow>=16
+
+# Exploratory analysis and plots
+matplotlib
+skrub
+
+# Jupyter notebook kernel
+ipykernel
