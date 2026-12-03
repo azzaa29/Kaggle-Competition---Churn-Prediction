@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 
-DATA_DIR = "../data/"
+DATA_DIR = Path(__file__).resolve().parent / "data"
 OUTPUT_DIR = DATA_DIR / "clean"
 DROP_COLUMNS = ["firstName", "lastName", "ts", "status", "method", "__index_level_0__"]
 
