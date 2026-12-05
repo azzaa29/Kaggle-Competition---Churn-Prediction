@@ -7,5 +7,8 @@ pyarrow>=16
 matplotlib
 skrub
 
+# Model training and evaluation
+scikit-learn>=1.2
+
 # Jupyter notebook kernel
 ipykernel
