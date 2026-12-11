@@ -1,7 +1,9 @@
 # Shared functions for validation, model comparison and submission.
 # Import them in the notebooks instead of copying them around.
 
+import json
 import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -17,6 +19,8 @@ HORIZON_DAYS = 10
 VALID_SHARE = 0.3
 SEEDS = [1, 2, 3, 4, 5]
 META_COLUMNS = ["userId", "cutoff", "target"]
+# Parameters of the final model, saved by the tuning in 02_model_search.ipynb
+FINAL_PARAMS_PATH = Path(__file__).parent / "final_params.json"
 
 
 def load_data(path):
@@ -46,6 +50,16 @@ def make_models():
             random_state=42,
         ),
     }
+
+
+def make_hgb(params):
+    # Gradient boosting with the given parameters, same fixed settings as the baseline
+    return HistGradientBoostingClassifier(**params, class_weight="balanced", early_stopping=False, random_state=42)
+
+
+def make_final_model():
+    # The tuned gradient boosting chosen in 02_model_search.ipynb
+    return make_hgb(json.loads(FINAL_PARAMS_PATH.read_text()))
 
 
 def split_by_user(df, seed):
@@ -113,9 +127,11 @@ def compare(base, new):
     return table.round(3)
 
 
-def make_submission(df, test, features, model_name, target_share, registry_path, output_path):
+def make_submission(df, test, features, model, target_share, registry_path, output_path):
+    # model: a new untrained model, or the name of one of make_models()
+    if isinstance(model, str):
+        model = make_models()[model]
     # Final model on all the training rows (all cutoffs, all users)
-    model = make_models()[model_name]
     model.fit(df[features], df["target"])
     proba = model.predict_proba(test[features])[:, 1]
 

@@ -54,6 +54,7 @@
 - **Level**: paid users churn more than free ones (25.5% vs 17.8%), probably because they actually have something to cancel.
 - **Gender**: no difference (21.9% vs 22.7%).
 - **Tenure**: no difference. The 10-day churn rate is ~5% for every tenure group at the cutoff. The 0–7 days group is higher (8.5%) but it's only 117 cases.
+- **Location and device**: no difference. Churn is ~22% for every operating system and browser (chi-square p = 0.65 OS, 0.72 browser, 0.72 state); the highest state (DC, 27.6%) is just chance with ~50 states. → Not used as features.
 - Fun fact: many users signed up after Oct 1, so most of the user base is pretty new.
 
 ## Takeaways for the model
