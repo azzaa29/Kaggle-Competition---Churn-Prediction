@@ -8,7 +8,8 @@ matplotlib
 skrub
 
 # Model training and evaluation
-scikit-learn>=1.2
+scikit-learn>=1.4
+catboost
 
 # Jupyter notebook kernel
 ipykernel
